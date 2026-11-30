@@ -5,6 +5,9 @@ export const createArtwork = async (data, ArtworkModel) => {
     if (!data.usuario_id) {
         throw new Error('O ID do usuário é obrigatório.');
     }
+    if (data.arquivo_tamanho_kb !== undefined && data.arquivo_tamanho_kb <= 0) {
+        throw new Error('O tamanho do arquivo deve ser maior que zero.');
+    }
     return await ArtworkModel.create(data);
 };
 
