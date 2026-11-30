@@ -102,4 +102,16 @@ describe('Artwork Service - Unit Tests', () => {
         await expect(artworkService.deleteArtwork('999', mockArtworkModel))
             .rejects.toThrow('Obra não encontrada.');
     });
+
+    // Teste 11: Erro tamanho de arquivo inválido (<= 0)
+    it('Deve lançar erro se o tamanho do arquivo for menor ou igual a zero', async () => {
+        const data = {
+            usuario_id: 'user-1',
+            titulo: 'Obra Inválida',
+            arquivo_tamanho_kb: 0
+        };
+        await expect(artworkService.createArtwork(data, mockArtworkModel))
+            .rejects.toThrow('O tamanho do arquivo deve ser maior que zero.');
+        expect(mockArtworkModel.create).not.toHaveBeenCalled();
+    });
 });
